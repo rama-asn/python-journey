@@ -1,7 +1,17 @@
 # polymorphism
-class Device:
+from abc import ABC, abstractclassmethod
+
+
+class Device(ABC):
+
+    @abstractclassmethod
     def backup(self):
-        print("Backup device configuration")
+        #print("Backup device configuration")
+        pass
+    
+    @abstractclassmethod
+    def show_info(self):
+        pass
 
 
 class Firewall(Device):
@@ -19,6 +29,7 @@ class Switch(Device):
         print("Backup switch VLAN")
 
 
+#device = Device()
 devices = [
     Firewall(),
     Server(),
